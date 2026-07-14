@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FocusLock — 勉強をやめるには、広告2本の覚悟がいる。</title>
+<meta name="description" content="スマホを封印して勉強に集中。やめるには広告2本。応援してくれる人に通知が届くから、サボれない。受験生のための集中アプリ FocusLock。">
+<meta property="og:title" content="FocusLock — 受験生のためのスマホ封印アプリ">
+<meta property="og:description" content="勉強をやめるには、広告2本の覚悟がいる。スマホを封印して集中しよう。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#F8F9FB; --surface:#FFFFFF; --border:#E8EAF0;
+  --accent:#3B7BF8; --accent-soft:rgba(59,123,248,.08);
+  --success:#1DC071; --danger:#F04F4F;
+  --ink:#1A1D2E; --ink-2:#8B90A0; --ink-3:#BCC0CC;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{font-family:'Zen Kaku Gothic New',sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;-webkit-font-smoothing:antialiased}
+.mono{font-family:'JetBrains Mono',monospace}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(248,249,251,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:18px;text-decoration:none}
+.logo-mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#4C8DFF,#2E6DF6);display:grid;place-items:center;color:#fff}
+.logo-mark svg{width:18px;height:18px}
+.nav-cta{background:var(--accent);color:#fff;text-decoration:none;padding:9px 20px;border-radius:10px;font-size:14px;font-weight:700;transition:opacity .2s}
+.nav-cta:hover{opacity:.85}
+
+/* hero */
+.hero{padding:80px 0 64px;display:grid;grid-template-columns:1fr 340px;gap:64px;align-items:center}
+.hero-eyebrow{display:inline-block;background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:700;padding:5px 14px;border-radius:99px;margin-bottom:20px}
+h1{font-size:clamp(34px,5vw,52px);font-weight:900;line-height:1.35;letter-spacing:.01em}
+h1 .u{color:var(--accent)}
+.hero-sub{margin-top:20px;font-size:16px;color:var(--ink-2);max-width:460px}
+.hero-ctas{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn-primary{background:var(--accent);color:#fff;text-decoration:none;padding:15px 32px;border-radius:14px;font-weight:700;font-size:16px;transition:transform .15s,opacity .2s;border:none;cursor:pointer}
+.btn-primary:hover{transform:translateY(-2px);opacity:.9}
+.btn-ghost{border:1px solid var(--border);background:var(--surface);text-decoration:none;padding:15px 32px;border-radius:14px;font-weight:500;font-size:16px;color:var(--ink-2)}
+.hero-note{margin-top:14px;font-size:12px;color:var(--ink-3)}
+.badge-soon{display:inline-block;background:var(--ink);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;margin-left:8px;vertical-align:middle}
+
+/* phone */
+.phone{background:var(--surface);border:1px solid var(--border);border-radius:36px;padding:36px 24px 28px;box-shadow:0 24px 60px -24px rgba(26,29,46,.18)}
+.phone-badge{width:fit-content;margin:0 auto 28px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:700;padding:4px 14px;border-radius:99px}
+.ring-wrap{position:relative;width:220px;height:220px;margin:0 auto}
+.ring-wrap svg{transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--border);stroke-width:10}
+.ring-fg{fill:none;stroke:var(--accent);stroke-width:10;stroke-linecap:round;stroke-dasharray:628;stroke-dashoffset:628;animation:fill 90s linear infinite}
+@keyframes fill{to{stroke-dashoffset:157}}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.ring-label{font-size:12px;color:var(--ink-2)}
+.ring-time{font-size:38px;font-weight:600;letter-spacing:.02em}
+.ring-goal{font-size:11px;color:var(--ink-3)}
+.phone-lock{margin-top:28px;background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:12px 16px;font-size:12.5px;color:var(--ink-2);display:flex;align-items:center;gap:8px}
+
+section{padding:72px 0}
+.sec-eyebrow{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.08em;margin-bottom:12px}
+h2{font-size:clamp(24px,3.4vw,34px);font-weight:900;line-height:1.5}
+.sec-sub{margin-top:12px;color:var(--ink-2);max-width:560px}
+
+.steps{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:28px}
+.step-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;margin-bottom:18px;background:var(--accent-soft)}
+.step h3{font-size:17px;font-weight:700;margin-bottom:8px}
+.step p{font-size:14px;color:var(--ink-2)}
+
+.penalty{background:var(--ink);border-radius:28px;color:#fff;padding:56px 48px;display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
+.penalty h2{color:#fff}
+.penalty p{color:rgba(255,255,255,.65);margin-top:14px;font-size:15px}
+.penalty-flow{display:flex;flex-direction:column;gap:0}
+.pf-item{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px 18px;font-size:14px}
+.pf-arrow{text-align:center;color:rgba(255,255,255,.35);font-size:13px;padding:6px 0}
+.pf-num{min-width:28px;height:28px;border-radius:8px;background:rgba(240,79,79,.2);color:#FF8A8A;display:grid;place-items:center;font-size:13px;font-weight:700}
+.pf-item.final{background:rgba(29,192,113,.12);border-color:rgba(29,192,113,.3)}
+.pf-item.final .pf-num{background:rgba(29,192,113,.25);color:#5CE3A4}
+
+.features{margin-top:44px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.feature{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:28px;display:flex;gap:18px;align-items:flex-start}
+.feature-icon{font-size:24px}
+.feature h3{font-size:16px;font-weight:700;margin-bottom:6px}
+.feature p{font-size:14px;color:var(--ink-2)}
+
+.voices{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.voice{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:26px}
+.voice p{font-size:14px}
+.voice-meta{margin-top:16px;font-size:12.5px;color:var(--ink-2)}
+
+details{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px 24px;margin-top:12px}
+summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";color:var(--ink-3)}
+details[open] summary::after{content:"−"}
+details p{margin-top:12px;font-size:14px;color:var(--ink-2)}
+
+.final-cta{text-align:center;padding:88px 0}
+.final-cta h2{margin-bottom:12px}
+.final-cta .btn-primary{display:inline-block;margin-top:28px}
+
+footer{border-top:1px solid var(--border);padding:36px 0;font-size:12.5px;color:var(--ink-2)}
+.footer-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.footer-links{display:flex;gap:20px}
+.footer-links a{text-decoration:none}
+.footer-links a:hover{color:var(--ink)}
+
+@media (max-width:840px){
+  .hero{grid-template-columns:1fr;gap:44px;padding-top:52px}
+  .phone{max-width:340px;margin:0 auto}
+  .steps,.voices{grid-template-columns:1fr}
+  .features{grid-template-columns:1fr}
+  .penalty{grid-template-columns:1fr;padding:40px 28px}
+}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">
+      <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 2.5v5C19 15 16 18.5 12 20 8 18.5 5 15 5 10.5v-5L12 3z" fill="#fff"/><rect x="9.5" y="11" width="5" height="4.5" rx="1" fill="#2E6DF6"/><path d="M10.3 11v-1.2a1.7 1.7 0 013.4 0V11" stroke="#2E6DF6" stroke-width="1.2"/></svg></span>
+      FocusLock
+    </a>
+    <!-- ▼リリース時：href を App Store の URL に差し替え -->
+    <a class="nav-cta" href="https://apps.apple.com/jp/app/id6789905919">無料でダウンロード</a>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <span class="hero-eyebrow">受験生専用・スマホ封印アプリ</span>
+      <h1>勉強をやめるには、<br><span class="u">広告2本</span>の覚悟がいる。</h1>
+      <p class="hero-sub">開始したら、スマホは封印。途中でやめようとすると60秒の待機と広告2本、そして応援してくれる人への「中断通知」が待っています。だから、続く。</p>
+      <div class="hero-ctas">
+        <!-- ▼リリース時：href="#download" を App Store URL に差し替え -->
+        <a class="btn-primary" href="https://apps.apple.com/jp/app/id6789905919">App Storeで入手</a>
+        <a class="btn-ghost" href="#how">仕組みを見る</a>
+      </div>
+      <p class="hero-note">App Storeで公開中 · iOS対応 · Android版は開発中</p>
+    </div>
+
+    <div class="phone" aria-hidden="true">
+      <div class="phone-badge">数学</div>
+      <div class="ring-wrap">
+        <svg width="220" height="220" viewBox="0 0 220 220">
+          <circle class="ring-bg" cx="110" cy="110" r="100"/>
+          <circle class="ring-fg" cx="110" cy="110" r="100"/>
+        </svg>
+        <div class="ring-center">
+          <span class="ring-label">残り</span>
+          <span class="ring-time mono" id="timer">1:35:42</span>
+          <span class="ring-goal">目標 120分</span>
+        </div>
+      </div>
+      <div class="phone-lock">🔒 集中しています。スマホは封印中です。</div>
+    </div>
+  </div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <p class="sec-eyebrow">HOW IT WORKS</p>
+    <h2>使い方は3ステップ</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-icon">📚</div>
+        <h3>1. 科目と時間を決める</h3>
+        <p>「数学を120分」のように科目と目標時間をセット。15分から300分まで設定できます。</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">🔒</div>
+        <h3>2. 封印して勉強開始</h3>
+        <p>開始と同時に応援者へ通知。選んだアプリが使えなくなり、誘惑から離れられます。</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">🎉</div>
+        <h3>3. 達成を共有</h3>
+        <p>やり切ったら達成通知が応援者へ。連続記録が積み上がり、完了率も見える化。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="penalty">
+      <div>
+        <p class="sec-eyebrow" style="color:#7FA8FF">WHY IT WORKS</p>
+        <h2>「やめるのが面倒」を、<br>味方にする。</h2>
+        <p>意志の力に頼らない設計。途中でやめるには60秒の確認、広告2本の視聴、そして応援者への中断通知という3つの関門があります。「そこまでするなら、あと30分やるか」——それが狙いです。</p>
+      </div>
+      <div class="penalty-flow">
+        <div class="pf-item"><span class="pf-num">1</span>60秒のクールダウン</div>
+        <div class="pf-arrow">↓ それでもやめる？</div>
+        <div class="pf-item"><span class="pf-num">2</span>広告を2本視聴</div>
+        <div class="pf-arrow">↓ まだやめる？</div>
+        <div class="pf-item"><span class="pf-num">3</span>応援者に「中断」通知</div>
+        <div class="pf-arrow">↓ もしくは…</div>
+        <div class="pf-item final"><span class="pf-num">✓</span>「やっぱり続ける」はいつでも1タップ</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="sec-eyebrow">FEATURES</p>
+    <h2>受験勉強のための機能だけ</h2>
+    <div class="features">
+      <div class="feature">
+        <span class="feature-icon">👥</span>
+        <div><h3>応援相手に自動通知</h3><p>友達・家族・恋人を招待コードで登録。勉強の開始・達成・中断がリアルタイムで届くから、サボりにくい。最大5人まで。</p></div>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">🔥</span>
+        <div><h3>連続記録（ストリーク）</h3><p>毎日続けると記録が伸びる。途切れさせたくない心理が、机に向かう理由になります。</p></div>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">📊</span>
+        <div><h3>科目別の統計</h3><p>どの科目にどれだけ時間を使ったか、完了率は何%か。頑張りが数字とグラフで見えます。</p></div>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">📞</span>
+        <div><h3>緊急連絡はいつでもOK</h3><p>封印中でも電話・LINE通話・緊急通報は使えます。安心して集中してください。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section>
+  <div class="wrap" style="max-width:720px">
+    <p class="sec-eyebrow">FAQ</p>
+    <h2>よくある質問</h2>
+    <details><summary>本当にスマホが使えなくなるの？</summary><p>iOSのスクリーンタイム機能を使って、あなたが選んだアプリを勉強中だけブロックします。勉強が終われば自動で解除されます。緊急の電話などはいつでも使えます。</p></details>
+    <details><summary>料金はかかる？</summary><p>基本機能はすべて無料です。アプリ内に広告が表示されます。</p></details>
+    <details><summary>応援相手には何が見える？</summary><p>「開始しました」「達成しました」「中断しました」の通知のみ。勉強内容の詳細が見られることはありません。</p></details>
+    <details><summary>Android版はある？</summary><p>現在はiOS版のみです。Android版は開発中です。</p></details>
+  </div>
+</section>
+
+<section class="final-cta" id="download">
+  <div class="wrap">
+    <p class="sec-eyebrow">GET STARTED</p>
+    <h2>今日の勉強から、封印しよう。</h2>
+    <p class="sec-sub" style="margin:12px auto 0">ダウンロードは無料。設定は1分で終わります。</p>
+    <!-- ▼リリース時：この href を App Store の URL に差し替えて、下の「近日公開」文言を消す -->
+    <a class="btn-primary" href="https://apps.apple.com/jp/app/id6789905919">App Storeでダウンロード</a>
+    <p class="hero-note" style="margin-top:16px">App Storeで無料公開中</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <span>© 2026 FocusLock</span>
+    <nav class="footer-links">
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="terms.html">利用規約</a>
+      <a href="index.html">サポート</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+let total=5742;
+const el=document.getElementById('timer');
+setInterval(()=>{total=total>0?total-1:5742;const h=Math.floor(total/3600),m=Math.floor(total%3600/60),s=total%60;el.textContent=`${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;},1000);
+</script>
+</body>
+</html>
